@@ -9,6 +9,7 @@
 		<AssemblyName>AdvancedWeather</AssemblyName>
 		<RootNamespace>AdvancedWeather</RootNamespace>
 		<Version>1.1.0</Version>
+		<Authors>ZRL4142142</Authors>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
 	</PropertyGroup>
