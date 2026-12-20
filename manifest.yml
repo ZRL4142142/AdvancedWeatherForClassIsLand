@@ -3,6 +3,12 @@ id: denglihong.AdvancedWeather
 name: 高级天气
 description: 高级天气卡片与即时天气预警提醒，包含紫外线、白昼进度与生活建议。
 entranceAssembly: "AdvancedWeather.dll"
+url: https://github.com/ZRL4142142/AdvancedWeatherForClassIsLand
+repoOwner: ZRL4142142
+repoName: AdvancedWeatherForClassIsLand
+assetsRoot: main
+readme: README.md
+icon: icon.png
 version: 1.1.0.0
 apiVersion: 2.0.0.0
 author: 电排骨

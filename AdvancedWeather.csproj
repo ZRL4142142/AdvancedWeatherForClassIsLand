@@ -9,6 +9,7 @@
 		<AssemblyName>AdvancedWeather</AssemblyName>
 		<RootNamespace>AdvancedWeather</RootNamespace>
 		<Version>1.1.0</Version>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
 	</PropertyGroup>
 
@@ -30,6 +31,9 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 		<None Update="icon.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="LICENSE">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
