@@ -1,0 +1,143 @@
+<ci:NotificationProviderControlBase
+    x:Class="AdvancedWeather.Controls.WeatherAlertNotificationSettingsControl"
+    x:TypeArguments="models:WeatherAlertNotificationSettings"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.openxmlformats.org/expression/blend/2008"
+    xmlns:local="clr-namespace:AdvancedWeather.Controls"
+    xmlns:models="clr-namespace:AdvancedWeather.Models"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    mc:Ignorable="d"
+    d:DesignHeight="640"
+    d:DesignWidth="600">
+    <Grid DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:WeatherAlertNotificationSettingsControl}}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="6">
+                <ui:InfoBar
+                    Title="天气预警即时提醒"
+                    Message="预警数据来自 ClassIsland 天气页使用的小米天气服务。本插件只负责在新预警出现时立即提醒，不会修改天气城市或预警来源。"
+                    IsOpen="True"
+                    IsClosable="False"
+                    Severity="Informational" />
+
+                <ui:SettingsExpander
+                    Header="服务状态"
+                    IconSource="{ci:FluentIconSource &#xF431;}"
+                    Description="{Binding Settings.StatusText}"
+                    IsExpanded="False">
+                    <ui:SettingsExpanderItem Content="当前预警" Description="{Binding Settings.CurrentAlertsText}" />
+                    <ui:SettingsExpanderItem Content="最近提醒" Description="{Binding Settings.LastNotifiedText}" />
+                </ui:SettingsExpander>
+
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,0,8">
+                    <Button x:Name="RefreshButton" Content="刷新天气" Click="RefreshButton_OnClick" />
+                    <Button x:Name="TestButton" Content="发送测试提醒" Click="TestButton_OnClick" />
+                </StackPanel>
+
+                <ui:SettingsExpander
+                    Header="提醒时机"
+                    IconSource="{ci:FluentIconSource &#xE7BA;}"
+                    Description="默认只在检测到新发布的预警时提醒，避免每次刷新重复弹出。">
+                    <ui:SettingsExpanderItem
+                        Content="启动时提醒已有预警"
+                        Description="启用后，加载插件时当前仍然生效的预警也会弹出一次。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <ToggleSwitch IsChecked="{Binding Settings.NotifyExistingOnStartup, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+                </ui:SettingsExpander>
+
+                <ui:SettingsExpander
+                    Header="等级与类型筛选"
+                    IconSource="{ci:FluentIconSource &#xF21A;}"
+                    Description="按预警等级和关键词筛选需要提醒的预警。">
+                    <ui:SettingsExpanderItem Content="最低提醒等级">
+                        <ui:SettingsExpanderItem.Footer>
+                            <ComboBox MinWidth="150" SelectedIndex="{Binding Settings.MinimumLevel, Mode=TwoWay}">
+                                <ComboBoxItem>全部等级</ComboBoxItem>
+                                <ComboBoxItem>蓝色及以上</ComboBoxItem>
+                                <ComboBoxItem>黄色及以上</ComboBoxItem>
+                                <ComboBoxItem>橙色及以上</ComboBoxItem>
+                                <ComboBoxItem>红色</ComboBoxItem>
+                            </ComboBox>
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+
+                    <ui:SettingsExpanderItem
+                        Content="只提醒这些类型"
+                        Description="每行一个关键词，匹配预警类型、标题和详情；留空表示不限制。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <TextBox
+                                Width="270"
+                                MinHeight="64"
+                                MaxHeight="120"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                Watermark="例如：台风、暴雨"
+                                Text="{Binding Settings.IncludeTypes, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+
+                    <ui:SettingsExpanderItem
+                        Content="忽略这些类型"
+                        Description="每行一个关键词；命中的预警不会弹出提醒。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <TextBox
+                                Width="270"
+                                MinHeight="64"
+                                MaxHeight="120"
+                                AcceptsReturn="True"
+                                TextWrapping="Wrap"
+                                Watermark="例如：大风、霾"
+                                Text="{Binding Settings.ExcludeTypes, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+                </ui:SettingsExpander>
+
+                <ui:SettingsExpander
+                    Header="提醒效果"
+                    IconSource="{ci:FluentIconSource &#xE767;}"
+                    Description="调整语音播报、显示时长和单次最多弹出的预警数量。">
+                    <ui:SettingsExpanderItem Content="语音播报预警标题" Description="通过 ClassIsland 的语音服务播报预警标题。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <ToggleSwitch IsChecked="{Binding Settings.EnableSpeech, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+
+                    <ui:SettingsExpanderItem Content="提醒显示时长" Description="单位：秒，范围 5–120。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <NumericUpDown
+                                Width="150"
+                                Minimum="5"
+                                Maximum="120"
+                                Increment="1"
+                                FormatString="0"
+                                Value="{Binding Settings.DisplayDurationSeconds, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+
+                    <ui:SettingsExpanderItem Content="单次最多弹出条数" Description="同时出现大量新预警时，超出的部分只会在主界面天气组件中显示。">
+                        <ui:SettingsExpanderItem.Footer>
+                            <NumericUpDown
+                                Width="150"
+                                Minimum="1"
+                                Maximum="10"
+                                Increment="1"
+                                FormatString="0"
+                                Value="{Binding Settings.MaxAlertsPerBatch, Mode=TwoWay}" />
+                        </ui:SettingsExpanderItem.Footer>
+                    </ui:SettingsExpanderItem>
+                </ui:SettingsExpander>
+
+                <ui:InfoBar
+                    Title="与自带提醒的关系"
+                    Message="ClassIsland 自带的「天气预警」提醒会在上课或下课时按时间点提醒。本插件会在新预警出现时立即提醒，两者可以同时使用，也可以按需要在【提醒】设置中关闭其中一个。"
+                    IsOpen="True"
+                    IsClosable="False"
+                    Severity="Informational" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</ci:NotificationProviderControlBase>

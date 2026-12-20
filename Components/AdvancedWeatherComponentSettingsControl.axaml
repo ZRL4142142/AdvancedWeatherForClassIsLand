@@ -1,0 +1,154 @@
+<controls:ComponentBase
+    x:Class="AdvancedWeather.Components.AdvancedWeatherComponentSettingsControl"
+    x:TypeArguments="models:AdvancedWeatherComponentSettings"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:AdvancedWeather.Components"
+    xmlns:models="clr-namespace:AdvancedWeather.Models"
+    xmlns:controls="clr-namespace:ClassIsland.Core.Abstractions.Controls;assembly=ClassIsland.Core"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    xmlns:ui="clr-namespace:FluentAvalonia.UI.Controls;assembly=FluentAvalonia"
+    mc:Ignorable="d"
+    d:DesignHeight="600"
+    d:DesignWidth="600">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel
+            Margin="0"
+            Spacing="6"
+            DataContext="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType=local:AdvancedWeatherComponentSettingsControl}}">
+            <ui:InfoBar
+                Message="组件显示的天气来自 ClassIsland 天气页使用的城市。如需更换城市，请前往【天气】设置。"
+                IsOpen="True"
+                IsClosable="False"
+                Severity="Informational" />
+
+            <ui:SettingsExpander
+                Header="卡片样式"
+                IconSource="{ci:FluentIconSource &#xE790;}"
+                Description="调整天气卡片的宽度和顶部位置标签。">
+                <ui:SettingsExpanderItem Content="卡片宽度" Description="单位：像素，范围 300–800。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <NumericUpDown
+                            Width="150"
+                            Minimum="300"
+                            Maximum="800"
+                            Increment="10"
+                            FormatString="0"
+                            Value="{Binding Settings.CardWidth, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="城市标签" Description="显示在卡片顶部，留空则不显示。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <TextBox
+                            Width="190"
+                            Watermark="例如：北京"
+                            Text="{Binding Settings.CityLabel, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="显示数据更新时间" Description="显示天气数据的更新时刻，数据超过 30 分钟未更新时会提示可能已过期。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding Settings.ShowUpdateTime, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander
+                Header="天气详情"
+                IconSource="{ci:FluentIconSource &#xF465;}"
+                Description="选择需要显示在卡片上的天气信息。">
+                <ui:SettingsExpanderItem Content="显示详细指标" Description="以卡片形式显示紫外线、体感温度、湿度、风向风力、气压与能见度，并在当前天气旁显示 AQI。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding Settings.ShowMetrics, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="显示日出日落与白昼进度" Description="显示今日日出、日落时间及白昼已过进度。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding Settings.ShowDaylight, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="显示生活建议" Description="根据当前天气估算穿衣、防晒、洗车、运动等九项建议，仅供参考。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding Settings.ShowLifeAdvice, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="显示降水预告" Description="根据分钟级降水数据提示未来两小时何时开始或停止降水。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding Settings.ShowRain, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander
+                Header="逐小时预报"
+                IconSource="{ci:FluentIconSource &#xE161;}"
+                Description="显示接下来若干小时的天气图标与温度。">
+                <ui:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowHourly, Mode=TwoWay}" />
+                </ui:SettingsExpander.Footer>
+                <ui:SettingsExpanderItem Content="显示小时数" Description="范围 1–12。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <NumericUpDown
+                            Width="150"
+                            Minimum="1"
+                            Maximum="12"
+                            Increment="1"
+                            FormatString="0"
+                            IsEnabled="{Binding Settings.ShowHourly}"
+                            Value="{Binding Settings.HourlyCount, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander
+                Header="逐日预报"
+                IconSource="{ci:FluentIconSource &#xE330;}"
+                Description="显示未来几天的天气与温度范围。">
+                <ui:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowDaily, Mode=TwoWay}" />
+                </ui:SettingsExpander.Footer>
+                <ui:SettingsExpanderItem Content="显示天数" Description="范围 1–7。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <NumericUpDown
+                            Width="150"
+                            Minimum="1"
+                            Maximum="7"
+                            Increment="1"
+                            FormatString="0"
+                            IsEnabled="{Binding Settings.ShowDaily}"
+                            Value="{Binding Settings.DailyCount, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+            </ui:SettingsExpander>
+
+            <ui:SettingsExpander
+                Header="天气预警"
+                IconSource="{ci:FluentIconSource &#xF431;}"
+                Description="在卡片上显示当前生效的天气预警，多条预警会依次轮播。">
+                <ui:SettingsExpander.Footer>
+                    <ToggleSwitch IsChecked="{Binding Settings.ShowAlerts, Mode=TwoWay}" />
+                </ui:SettingsExpander.Footer>
+                <ui:SettingsExpanderItem Content="无预警时显示安全状态" Description="没有生效中的预警时，显示一条绿色的“安全”提示条。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <ToggleSwitch
+                            IsEnabled="{Binding Settings.ShowAlerts}"
+                            IsChecked="{Binding Settings.ShowNoAlertStatus, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+                <ui:SettingsExpanderItem Content="多条预警轮播间隔" Description="单位：秒，范围 2–60。">
+                    <ui:SettingsExpanderItem.Footer>
+                        <NumericUpDown
+                            Width="150"
+                            Minimum="2"
+                            Maximum="60"
+                            Increment="1"
+                            FormatString="0"
+                            IsEnabled="{Binding Settings.ShowAlerts}"
+                            Value="{Binding Settings.AlertRotateSeconds, Mode=TwoWay}" />
+                    </ui:SettingsExpanderItem.Footer>
+                </ui:SettingsExpanderItem>
+            </ui:SettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</controls:ComponentBase>

@@ -1,0 +1,434 @@
+<controls:ComponentBase
+    x:Class="AdvancedWeather.Components.AdvancedWeatherComponent"
+    x:TypeArguments="models:AdvancedWeatherComponentSettings"
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:models="clr-namespace:AdvancedWeather.Models"
+    xmlns:controls="clr-namespace:ClassIsland.Core.Abstractions.Controls;assembly=ClassIsland.Core"
+    xmlns:primitives="clr-namespace:Avalonia.Controls.Primitives;assembly=Avalonia.Controls"
+    xmlns:ci="http://classisland.tech/schemas/xaml/core"
+    mc:Ignorable="d"
+    ClipToBounds="False"
+    d:DesignHeight="420"
+    d:DesignWidth="380">
+    <Border
+        Width="{Binding CardWidth}"
+        Padding="14,12"
+        CornerRadius="14"
+        BorderThickness="1"
+        Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+        BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}">
+        <StackPanel Spacing="10">
+            <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding ShowHeader}">
+                <Grid ColumnDefinitions="Auto,*" IsVisible="{Binding ShowCity}">
+                    <ci:FluentIcon
+                        Width="13"
+                        Height="13"
+                        FontSize="13"
+                        Glyph="&#xEAD0;"
+                        VerticalAlignment="Center"
+                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Margin="5,0,0,0"
+                        Text="{Binding CityLabel}"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        TextTrimming="CharacterEllipsis"
+                        VerticalAlignment="Center"
+                        ToolTip.Tip="{Binding CityLabel}" />
+                </Grid>
+                <TextBlock
+                    Grid.Column="1"
+                    Text="{Binding UpdateText}"
+                    IsVisible="{Binding ShowUpdateText}"
+                    FontSize="11"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                    VerticalAlignment="Center" />
+            </Grid>
+
+            <StackPanel IsVisible="{Binding IsLoading}" Spacing="8" Margin="0,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <ci:FluentIcon
+                        Width="24"
+                        Height="24"
+                        FontSize="24"
+                        Glyph="&#xF465;"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Text="高级天气"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center" />
+                </StackPanel>
+                <TextBlock
+                    Text="{Binding StatusText}"
+                    TextWrapping="Wrap"
+                    FontSize="12"
+                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+            </StackPanel>
+
+            <StackPanel IsVisible="{Binding HasData}" Spacing="10">
+                <Grid ColumnDefinitions="Auto,Auto,*">
+                    <ci:FluentIcon
+                        Width="44"
+                        Height="44"
+                        FontSize="44"
+                        Glyph="{Binding WeatherIconGlyph}"
+                        VerticalAlignment="Center" />
+                    <TextBlock
+                        Grid.Column="1"
+                        Text="{Binding TemperatureText}"
+                        FontSize="34"
+                        FontWeight="SemiBold"
+                        Margin="12,0,0,0"
+                        VerticalAlignment="Center" />
+                    <StackPanel
+                        Grid.Column="2"
+                        Margin="12,0,0,0"
+                        Spacing="2"
+                        VerticalAlignment="Center">
+                        <TextBlock
+                            Text="{Binding WeatherText}"
+                            FontSize="{DynamicResource MainWindowEmphasizedFontSize}"
+                            FontWeight="SemiBold"
+                            TextTrimming="CharacterEllipsis" />
+                        <TextBlock
+                            Text="{Binding SummaryText}"
+                            IsVisible="{Binding ShowSummary}"
+                            FontSize="12"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                            TextTrimming="CharacterEllipsis" />
+                        <StackPanel
+                            Orientation="Horizontal"
+                            Spacing="4"
+                            IsVisible="{Binding ShowAqi}"
+                            Margin="0,2,0,0">
+                            <Ellipse
+                                Width="7"
+                                Height="7"
+                                Fill="{Binding AqiBrush}"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Text="{Binding AqiText}"
+                                FontSize="11"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                VerticalAlignment="Center" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding Metrics}" IsVisible="{Binding ShowMetrics}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <primitives:UniformGrid Columns="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                Margin="3"
+                                Padding="9,8"
+                                CornerRadius="10"
+                                Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                                <StackPanel Spacing="3">
+                                    <ci:FluentIcon
+                                        Width="18"
+                                        Height="18"
+                                        FontSize="18"
+                                        Glyph="{Binding IconGlyph}"
+                                        HorizontalAlignment="Left"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        Text="{Binding Label}"
+                                        FontSize="11"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <StackPanel Orientation="Horizontal" Spacing="2">
+                                        <TextBlock
+                                            Text="{Binding Value}"
+                                            FontSize="18"
+                                            FontWeight="SemiBold" />
+                                        <TextBlock
+                                            Text="{Binding Unit}"
+                                            FontSize="11"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                            VerticalAlignment="Bottom"
+                                            Margin="0,0,0,2" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border
+                    IsVisible="{Binding ShowDaylight}"
+                    Padding="10,8"
+                    CornerRadius="10"
+                    Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                    <StackPanel Spacing="6">
+                        <Grid ColumnDefinitions="*,*">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <ci:FluentIcon
+                                    Width="20"
+                                    Height="20"
+                                    FontSize="20"
+                                    Glyph="&#xF469;"
+                                    VerticalAlignment="Center" />
+                                <StackPanel Spacing="0">
+                                    <TextBlock
+                                        Text="日出"
+                                        FontSize="11"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        Text="{Binding SunriseText}"
+                                        FontSize="18"
+                                        FontWeight="SemiBold" />
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="1"
+                                Orientation="Horizontal"
+                                Spacing="6"
+                                HorizontalAlignment="Right">
+                                <StackPanel Spacing="0">
+                                    <TextBlock
+                                        Text="日落"
+                                        FontSize="11"
+                                        HorizontalAlignment="Right"
+                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock
+                                        Text="{Binding SunsetText}"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"
+                                        HorizontalAlignment="Right" />
+                                </StackPanel>
+                                <ci:FluentIcon
+                                    Width="20"
+                                    Height="20"
+                                    FontSize="20"
+                                    Glyph="&#xF467;"
+                                    VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                        <ProgressBar
+                            Minimum="0"
+                            Maximum="1"
+                            Value="{Binding DaylightProgress}"
+                            Height="6"
+                            Foreground="#F2B705"
+                            Background="{DynamicResource ControlFillColorDefaultBrush}" />
+                        <TextBlock
+                            Text="{Binding DaylightStatusText}"
+                            FontSize="11"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    IsVisible="{Binding ShowRain}"
+                    Padding="8,5"
+                    CornerRadius="8"
+                    Background="{DynamicResource ControlFillColorSecondaryBrush}">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ci:FluentIcon
+                            Width="13"
+                            Height="13"
+                            FontSize="13"
+                            Glyph="&#xF39D;"
+                            VerticalAlignment="Center"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                        <TextBlock Text="{Binding RainText}" FontSize="12" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    IsVisible="{Binding ShowAlertBar}"
+                    Padding="10,7"
+                    CornerRadius="9"
+                    Background="{Binding AlertBackground}"
+                    ToolTip.Tip="{Binding AlertDetail}">
+                    <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                        <ci:FluentIcon
+                            Width="16"
+                            Height="16"
+                            FontSize="16"
+                            Glyph="{Binding AlertGlyph}"
+                            Foreground="{Binding AlertForeground}"
+                            VerticalAlignment="Center" />
+                        <Border
+                            Grid.Column="1"
+                            Margin="7,0,0,0"
+                            Padding="6,2"
+                            CornerRadius="5"
+                            Background="{Binding AlertBadgeBackground}"
+                            VerticalAlignment="Center">
+                            <TextBlock
+                                Text="{Binding AlertBadge}"
+                                Foreground="{Binding AlertForeground}"
+                                FontSize="11"
+                                FontWeight="SemiBold" />
+                        </Border>
+                        <TextBlock
+                            Grid.Column="2"
+                            Margin="8,0,0,0"
+                            Text="{Binding AlertTitle}"
+                            Foreground="{Binding AlertForeground}"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            TextTrimming="CharacterEllipsis"
+                            VerticalAlignment="Center" />
+                        <TextBlock
+                            Grid.Column="3"
+                            Margin="6,0,0,0"
+                            Text="{Binding AlertIndexText}"
+                            Foreground="{Binding AlertForeground}"
+                            FontSize="11"
+                            Opacity="0.85"
+                            VerticalAlignment="Center" />
+                    </Grid>
+                </Border>
+
+                <ItemsControl ItemsSource="{Binding Hourly}" IsVisible="{Binding ShowHourly}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel
+                                Width="48"
+                                Margin="0,0,4,0"
+                                Spacing="2"
+                                HorizontalAlignment="Center">
+                                <TextBlock
+                                    Text="{Binding TimeText}"
+                                    FontSize="11"
+                                    HorizontalAlignment="Center"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                <ci:FluentIcon
+                                    Width="22"
+                                    Height="22"
+                                    FontSize="22"
+                                    Glyph="{Binding IconGlyph}"
+                                    HorizontalAlignment="Center" />
+                                <TextBlock
+                                    Text="{Binding TemperatureText}"
+                                    FontSize="13"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <ItemsControl ItemsSource="{Binding Daily}" IsVisible="{Binding ShowDaily}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="3" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="44,24,*,Auto">
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Text="{Binding DayLabel}"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                    VerticalAlignment="Center" />
+                                <ci:FluentIcon
+                                    Grid.Column="1"
+                                    Width="18"
+                                    Height="18"
+                                    FontSize="18"
+                                    Glyph="{Binding IconGlyph}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    Grid.Column="2"
+                                    Margin="6,0,0,0"
+                                    Text="{Binding WeatherText}"
+                                    FontSize="12"
+                                    TextTrimming="CharacterEllipsis"
+                                    VerticalAlignment="Center" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Text="{Binding TemperatureText}"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border
+                    IsVisible="{Binding ShowLifeAdvice}"
+                    Padding="10,8"
+                    CornerRadius="10"
+                    Background="{DynamicResource ControlFillColorSecondaryBrush}"
+                    ToolTip.Tip="根据当前天气数据估算，仅供参考。">
+                    <StackPanel Spacing="2">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <ci:FluentIcon
+                                Width="15"
+                                Height="15"
+                                FontSize="15"
+                                Glyph="&#xEA84;"
+                                VerticalAlignment="Center"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                            <TextBlock
+                                Text="生活建议"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                VerticalAlignment="Center" />
+                            <TextBlock
+                                Text="天气估算"
+                                FontSize="10"
+                                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding LifeAdvice}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <primitives:UniformGrid Columns="3" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel
+                                        Margin="0,8"
+                                        Spacing="2"
+                                        HorizontalAlignment="Center">
+                                        <ci:FluentIcon
+                                            Width="20"
+                                            Height="20"
+                                            FontSize="20"
+                                            Glyph="{Binding IconGlyph}"
+                                            HorizontalAlignment="Center" />
+                                        <TextBlock
+                                            Text="{Binding Label}"
+                                            FontSize="11"
+                                            HorizontalAlignment="Center"
+                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <TextBlock
+                                            Text="{Binding Advice}"
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            TextAlignment="Center"
+                                            TextWrapping="Wrap"
+                                            HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</controls:ComponentBase>
